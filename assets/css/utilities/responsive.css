@@ -1,0 +1,269 @@
+/* =============================================
+RESPONSIVE.CSS - Media Queries & Responsive Design
+============================================= */
+
+/* =============================================
+BREAKPOINT SYSTEM
+============================================= */
+
+/* Extra small devices (phones, 576px and down) */
+@media (max-width: 575.98px) {
+  /* Container adjustments */
+  .container {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  /* Typography scaling */
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.25rem; }
+
+  /* Section padding */
+  .section {
+    padding: var(--space-xl) 0;
+  }
+
+  /* Grid adjustments */
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Navigation mobile */
+  .navbar__menu {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  /* Button adjustments */
+  .btn {
+    width: 100%;
+    margin-bottom: var(--space-sm);
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+
+  .btn-group .btn {
+    margin-right: 0;
+    border-radius: var(--border-radius-sm);
+  }
+}
+
+/* Small devices (tablets, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .container {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .btn {
+    width: auto;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .grid--4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .section {
+    padding: var(--space-2xl) 0;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  /* Default desktop styles */
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .container--wide {
+    max-width: 1600px;
+  }
+}
+
+/* XXL devices (larger desktops, 1400px and up) */
+@media (min-width: 1400px) {
+  .container--wide {
+    max-width: 1800px;
+  }
+}
+
+/* =============================================
+ORIENTATION-BASED MEDIA QUERIES
+============================================= */
+
+/* Portrait orientation */
+@media (orientation: portrait) {
+  .hero {
+    height: 60vh;
+  }
+}
+
+/* Landscape orientation */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    height: 80vh;
+  }
+}
+
+/* =============================================
+DEVICE-SPECIFIC MEDIA QUERIES
+============================================= */
+
+/* High-resolution displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* High-DPI specific styles */
+  .hero__video {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* =============================================
+ACCESSIBILITY MEDIA QUERIES
+============================================= */
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero__scroll-indicator {
+    animation: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .btn {
+    border-width: 3px;
+  }
+
+  .navbar__link::after {
+    height: 3px;
+  }
+}
+
+/* =============================================
+PRINT STYLES
+============================================= */
+
+@media print {
+  .header,
+  .footer,
+  .sticky-cta,
+  .navbar__hamburger {
+    display: none !important;
+  }
+
+  .section {
+    padding: var(--space-lg) 0;
+  }
+
+  .btn {
+    border: 2px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .text-accent {
+    color: #000 !important;
+  }
+}
+
+/* =============================================
+DARK MODE SUPPORT (Future enhancement)
+============================================= */
+
+@media (prefers-color-scheme: dark) {
+  /* These would be activated when dark mode is implemented */
+  /*
+  :root {
+    --color-background-light: #1a1a1a;
+    --color-text-dark: #f7f6f1;
+    --color-text-light: #1a1a1a;
+  }
+  */
+}
+
+/* =============================================
+RESPONSIVE UTILITY CLASSES
+============================================= */
+
+/* Hide/show utilities */
+.hidden-xs { display: none; }
+.hidden-sm { display: none; }
+.hidden-md { display: none; }
+.hidden-lg { display: none; }
+.hidden-xl { display: none; }
+
+@media (min-width: 576px) {
+  .hidden-xs { display: initial; }
+}
+
+@media (min-width: 768px) {
+  .hidden-xs { display: initial; }
+  .hidden-sm { display: initial; }
+}
+
+@media (min-width: 992px) {
+  .hidden-xs { display: initial; }
+  .hidden-sm { display: initial; }
+  .hidden-md { display: initial; }
+}
+
+@media (min-width: 1200px) {
+  .hidden-xs { display: initial; }
+  .hidden-sm { display: initial; }
+  .hidden-md { display: initial; }
+  .hidden-lg { display: initial; }
+}
+
+@media (min-width: 1400px) {
+  .hidden-xs { display: initial; }
+  .hidden-sm { display: initial; }
+  .hidden-md { display: initial; }
+  .hidden-lg { display: initial; }
+  .hidden-xl { display: initial; }
+}
+
+/* Text alignment responsive */
+.text-center-mobile {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .text-center-mobile {
+    text-align: left;
+  }
+}
+
+/* Flex direction responsive */
+.flex-column-mobile {
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .flex-column-mobile {
+    flex-direction: row;
+  }
+}

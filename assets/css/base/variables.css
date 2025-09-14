@@ -1,0 +1,57 @@
+/* =============================================
+VARIABLES.CSS - CSS Custom Properties
+============================================= */
+
+:root {
+  /* -- Color Palette -- */
+  --color-primary: #143720;        /* Heritage Green */
+  --color-accent: #cdc77e;         /* Earthy Gold */
+  --color-background-light: #F7F6F1; /* Ivory White */
+  --color-text-light: #F7F6F1;     /* Ivory White */
+  --color-text-dark: #1A1A1A;      /* Arang Black */
+
+  /* -- Semantic Colors -- */
+  --color-success: #28a745;
+  --color-warning: #ffc107;
+  --color-error: #dc3545;
+  --color-info: #17a2b8;
+
+  /* -- Typography -- */
+  --font-primary: 'Lora', serif;
+  --font-secondary: 'Lato', sans-serif;
+
+  /* -- Layout -- */
+  --header-height: 80px;
+  --container-max-width: 1200px;
+  --border-radius: 6px;
+  --border-radius-sm: 4px;
+  --border-radius-lg: 8px;
+
+  /* -- Spacing Scale -- */
+  --space-xs: 0.25rem;    /* 4px */
+  --space-sm: 0.5rem;     /* 8px */
+  --space-md: 1rem;       /* 16px */
+  --space-lg: 1.5rem;     /* 24px */
+  --space-xl: 3rem;       /* 48px */
+  --space-2xl: 6rem;      /* 96px */
+
+  /* -- Transitions -- */
+  --transition-speed: 0.3s ease;
+  --transition-fast: 0.15s ease;
+  --transition-slow: 0.5s ease;
+
+  /* -- Shadows -- */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 15px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 25px rgba(20, 55, 32, 0.1);
+  --shadow-xl: 0 10px 30px rgba(0,0,0,0.2);
+
+  /* -- Z-index Scale -- */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}

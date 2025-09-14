@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Integration Test - MEREMPAH</title>
+
+    <!-- Link ke CSS Global -->
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <!-- Link ke JavaScript -->
+    <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+    <h1>CSS Integration Verification Test</h1>
+
+    <!-- Test Components -->
+    <section class="section">
+        <div class="container">
+            <h2>Typography Test</h2>
+            <p>This is a paragraph with <strong>bold text</strong> and <em>italic text</em>.</p>
+
+            <h3>Button Test</h3>
+            <button class="btn btn--primary">Primary Button</button>
+            <button class="btn btn--secondary">Secondary Button</button>
+
+            <h3>Grid Test</h3>
+            <div class="grid grid--3">
+                <div class="credibility-strip">Grid Item 1</div>
+                <div class="credibility-strip">Grid Item 2</div>
+                <div class="credibility-strip">Grid Item 3</div>
+            </div>
+
+            <h3>Card Test</h3>
+            <div class="product-card">
+                <div class="product-card__body">
+                    <h4 class="product-card__title">Test Card</h4>
+                    <p>This is a test card component.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Debug Output -->
+    <div id="debug-output" style="margin: 2rem; padding: 1rem; background: #f0f0f0; border: 1px solid #ccc;">
+        <h3>Debug Results:</h3>
+        <div id="css-status">Checking CSS...</div>
+        <div id="inline-styles">Checking inline styles...</div>
+        <div id="variables">Checking CSS variables...</div>
+        <div id="responsive">Checking responsive design...</div>
+    </div>
+
+    <script>
+        // Simple verification script
+        document.addEventListener('DOMContentLoaded', function() {
+            const debugOutput = document.getElementById('debug-output');
+
+            // Check if CSS is loaded
+            const testElement = document.createElement('div');
+            testElement.className = 'css-test-element';
+            document.body.appendChild(testElement);
+
+            const computedStyle = getComputedStyle(testElement);
+            const primaryColor = computedStyle.getPropertyValue('--color-primary');
+
+            document.getElementById('css-status').textContent =
+                primaryColor ? '✅ CSS loaded successfully' : '❌ CSS not loaded';
+
+            // Check for inline styles
+            const inlineElements = document.querySelectorAll('[style]');
+            document.getElementById('inline-styles').textContent =
+                `Found ${inlineElements.length} inline styles (should be 0)`;
+
+            // Check CSS variables
+            document.getElementById('variables').textContent =
+                primaryColor ? '✅ CSS variables working' : '❌ CSS variables not working';
+
+            // Check responsive
+            document.getElementById('responsive').textContent =
+                `Screen size: ${window.innerWidth}x${window.innerHeight}px`;
+
+            document.body.removeChild(testElement);
+        });
+    </script>
+</body>
+</html>
